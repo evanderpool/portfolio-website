@@ -4,6 +4,7 @@ import AboutSection from './sections/AboutSection';
 import ServicesSection from './sections/ServicesSection';
 import ProjectsSection from './sections/ProjectsSection';
 import BlogSection from './sections/BlogSection';
+import ContactSection from './sections/ContactSection';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       <ServicesSection />
       <ProjectsSection />
       <BlogSection />
+      <ContactSection />
     </div>
   );
 }
