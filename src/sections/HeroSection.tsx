@@ -3,7 +3,7 @@ import FadeIn from '../components/FadeIn';
 import Magnet from '../components/Magnet';
 import ContactButton from '../components/ContactButton';
 
-const NAV_LINKS = ['About', 'Price', 'Projects', 'Contact'];
+const NAV_LINKS = ['About', 'Price', 'Projects', 'Blog', 'Contact'];
 
 const HeroSection: React.FC = () => {
   return (
@@ -39,28 +39,33 @@ const HeroSection: React.FC = () => {
         </h1>
       </FadeIn>
 
-      {/* Portrait — centered absolutely */}
-      <FadeIn
-        delay={0.6}
-        y={30}
+      {/*
+        Portrait — positioning shell is a plain div so CSS transforms
+        (left-1/2, -translate-x-1/2, -translate-y-1/2) are never
+        touched by Framer Motion.  The FadeIn lives *inside* it so FM
+        only drives opacity + y, not the centering transforms.
+      */}
+      <div
         className="absolute left-1/2 -translate-x-1/2 z-10
           top-1/2 -translate-y-1/2
           sm:top-auto sm:translate-y-0 sm:bottom-0"
       >
-        <Magnet
-          padding={150}
-          strength={3}
-          activeTransition="transform 0.3s ease-out"
-          inactiveTransition="transform 0.6s ease-in-out"
-        >
-          <img
-            src="https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png"
-            alt="Erick Vanderpool portrait"
-            className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] select-none"
-            draggable={false}
-          />
-        </Magnet>
-      </FadeIn>
+        <FadeIn delay={0.6} y={30}>
+          <Magnet
+            padding={150}
+            strength={3}
+            activeTransition="transform 0.3s ease-out"
+            inactiveTransition="transform 0.6s ease-in-out"
+          >
+            <img
+              src="https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png"
+              alt="Erick Vanderpool portrait"
+              className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] select-none"
+              draggable={false}
+            />
+          </Magnet>
+        </FadeIn>
+      </div>
 
       {/* Bottom Bar */}
       <div className="mt-auto flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 relative z-20">
