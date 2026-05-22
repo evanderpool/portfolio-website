@@ -17,6 +17,11 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Hide default cursor on pointer devices — SpotlightCursor takes over */
+@media (pointer: fine) {
+  * { cursor: none !important; }
+}
+
 .hero-heading {
   background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
   -webkit-background-clip: text;

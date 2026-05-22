@@ -2,10 +2,12 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import HomePage from './pages/HomePage';
 import ProjectPage from './pages/ProjectPage';
+import SpotlightCursor from './components/SpotlightCursor';
 
 export default function App() {
   return (
     <BrowserRouter>
+      <SpotlightCursor />
       <AnimatePresence mode="wait">
         <Routes>
           <Route path="/" element={<HomePage />} />
