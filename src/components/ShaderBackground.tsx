@@ -129,19 +129,29 @@ export default function ShaderBackground() {
 
     let raf: number;
     let start = performance.now();
+    let visible = false;
 
+    // Pause the shader loop when the canvas is off-screen
+    const observer = new IntersectionObserver(
+      ([entry]) => { visible = entry.isIntersecting; },
+      { threshold: 0.01 },
+    );
+    observer.observe(canvas);
+
+    // Render at half resolution — the organic blur hides it, 4× cheaper
     const resize = () => {
-      canvas.width  = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+      canvas.width  = Math.round(canvas.offsetWidth  * 0.5);
+      canvas.height = Math.round(canvas.offsetHeight * 0.5);
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
     const render = () => {
+      raf = requestAnimationFrame(render);
+      if (!visible) return;
       const elapsed = (performance.now() - start) / 1000;
       gl.uniform1f(u_t, elapsed);
       gl.uniform2f(u_res, canvas.width, canvas.height);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      raf = requestAnimationFrame(render);
     };
 
     resize();
@@ -150,6 +160,7 @@ export default function ShaderBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
     };
   }, []);

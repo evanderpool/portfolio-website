@@ -55,6 +55,14 @@ export default function SpotlightCursor() {
     const tick = () => {
       frameId = requestAnimationFrame(tick);
 
+      const dx = targetX - curX;
+      const dy = targetY - curY;
+      const dR = tR - cR, dG = tG - cG, dB = tB - cB;
+
+      // Skip DOM write if nothing has meaningfully changed
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15 &&
+          Math.abs(dR) < 0.5  && Math.abs(dG) < 0.5  && Math.abs(dB) < 0.5) return;
+
       curX = lerp(curX, targetX, 0.09);
       curY = lerp(curY, targetY, 0.09);
 

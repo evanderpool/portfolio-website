@@ -1,11 +1,14 @@
+import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import HeroSection from '../sections/HeroSection';
-import MarqueeSection from '../sections/MarqueeSection';
-import AboutSection from '../sections/AboutSection';
-import ServicesSection from '../sections/ServicesSection';
+import HeroSection     from '../sections/HeroSection';
+import MarqueeSection  from '../sections/MarqueeSection';
+import AboutSection    from '../sections/AboutSection';
 import ProjectsSection from '../sections/ProjectsSection';
-import BlogSection from '../sections/BlogSection';
-import ContactSection from '../sections/ContactSection';
+import BlogSection     from '../sections/BlogSection';
+
+// Heavy sections lazy-loaded so Three.js / WebGL don't block initial paint
+const ServicesSection = lazy(() => import('../sections/ServicesSection'));
+const ContactSection  = lazy(() => import('../sections/ContactSection'));
 
 export default function HomePage() {
   return (
@@ -23,10 +26,14 @@ export default function HomePage() {
       <HeroSection />
       <MarqueeSection />
       <AboutSection />
-      <ServicesSection />
+      <Suspense fallback={null}>
+        <ServicesSection />
+      </Suspense>
       <ProjectsSection />
       <BlogSection />
-      <ContactSection />
+      <Suspense fallback={null}>
+        <ContactSection />
+      </Suspense>
     </motion.div>
   );
 }

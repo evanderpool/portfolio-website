@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const ALL_IMAGES = [
   'https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif',
@@ -26,26 +26,34 @@ const ALL_IMAGES = [
 
 const ROW1 = ALL_IMAGES.slice(0, 11);
 const ROW2 = ALL_IMAGES.slice(11);
-
-// Triple each row for seamless scrolling
 const ROW1_TRIPLED = [...ROW1, ...ROW1, ...ROW1];
 const ROW2_TRIPLED = [...ROW2, ...ROW2, ...ROW2];
 
 const MarqueeSection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState(0);
+  const row1Ref    = useRef<HTMLDivElement>(null);
+  const row2Ref    = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Cache offsetTop once — avoids getBoundingClientRect layout thrash every scroll
+    let sectionTop = sectionRef.current?.offsetTop ?? 0;
+
+    const onResize = () => { sectionTop = sectionRef.current?.offsetTop ?? 0; };
+
     const handleScroll = () => {
-      if (!sectionRef.current) return;
-      const sectionTop = sectionRef.current.getBoundingClientRect().top + window.scrollY;
-      const scrollOffset = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
-      setOffset(scrollOffset);
+      const offset = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
+      if (row1Ref.current) row1Ref.current.style.transform = `translateX(${offset - 200}px)`;
+      if (row2Ref.current) row2Ref.current.style.transform = `translateX(${-(offset - 200)}px)`;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', onResize,      { passive: true });
+    handleScroll(); // set initial position
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   return (
@@ -54,13 +62,10 @@ const MarqueeSection: React.FC = () => {
       className="bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden"
     >
       <div className="flex flex-col gap-3">
-        {/* Row 1 — moves RIGHT */}
         <div
+          ref={row1Ref}
           className="flex gap-3"
-          style={{
-            transform: `translateX(${offset - 200}px)`,
-            willChange: 'transform',
-          }}
+          style={{ willChange: 'transform' }}
         >
           {ROW1_TRIPLED.map((src, i) => (
             <img
@@ -68,19 +73,17 @@ const MarqueeSection: React.FC = () => {
               src={src}
               alt=""
               loading="lazy"
+              decoding="async"
               className="rounded-2xl object-cover flex-shrink-0"
               style={{ width: 420, height: 270 }}
             />
           ))}
         </div>
 
-        {/* Row 2 — moves LEFT */}
         <div
+          ref={row2Ref}
           className="flex gap-3"
-          style={{
-            transform: `translateX(${-(offset - 200)}px)`,
-            willChange: 'transform',
-          }}
+          style={{ willChange: 'transform' }}
         >
           {ROW2_TRIPLED.map((src, i) => (
             <img
@@ -88,6 +91,7 @@ const MarqueeSection: React.FC = () => {
               src={src}
               alt=""
               loading="lazy"
+              decoding="async"
               className="rounded-2xl object-cover flex-shrink-0"
               style={{ width: 420, height: 270 }}
             />
