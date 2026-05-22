@@ -4,28 +4,28 @@ import FadeIn from '../components/FadeIn';
 const SERVICES = [
   {
     num: '01',
-    name: '3D Modeling',
-    desc: 'Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.',
+    name: 'AI Engineering',
+    desc: 'Design and deployment of multi-agent systems, RAG pipelines, and LLM-powered applications using Anthropic Claude, Groq, and LangGraph for enterprise-grade automation.',
   },
   {
     num: '02',
-    name: 'Rendering',
-    desc: 'High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.',
+    name: 'Data Engineering',
+    desc: 'ETL pipeline design, database administration, data migrations, and quality systems — built to keep enterprise data reliable, clean, and audit-ready.',
   },
   {
     num: '03',
-    name: 'Motion Design',
-    desc: 'Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.',
+    name: 'Data Analytics',
+    desc: 'SQL-driven analysis, Power BI and Tableau dashboards, and data storytelling that turns raw records into clear decisions and operational insight.',
   },
   {
     num: '04',
-    name: 'Branding',
-    desc: 'Crafting cohesive visual identities — from logos to full brand systems — that communicate a clear and memorable presence.',
+    name: 'Content Creation',
+    desc: 'Technical curriculum design, digital marketing assets, and brand visuals — produced with Adobe Creative Suite and the same precision applied to the systems behind them.',
   },
   {
     num: '05',
-    name: 'Web Design',
-    desc: 'Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.',
+    name: 'Web Development',
+    desc: 'Full-stack applications with React, Next.js, TypeScript, and FastAPI — from interactive frontends to streaming REST APIs, deployed and production-ready.',
   },
 ];
 

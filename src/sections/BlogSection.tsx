@@ -16,34 +16,34 @@ interface BlogPost {
 
 const POSTS: BlogPost[] = [
   {
-    slug: 'anatomy-of-a-great-ai-prompt',
+    slug: 'building-a-10-agent-enterprise-ai-os',
     category: 'AI Engineering',
-    title: 'The Anatomy of a Great AI Prompt',
+    title: 'Building a 10-Agent Enterprise AI OS',
     excerpt:
-      "Most people treat prompting like a keyword search. Here's why that's costing you quality — and the framework I use to get consistent, production-ready outputs every time.",
-    date: 'May 14, 2026',
-    readTime: '5 min read',
+      "What does it look like to design an AI system like a Fortune 500 org chart? I built a 10-agent executive team — each with formal specs, I/O contracts, and escalation paths — and ran it in production.",
+    date: 'May 12, 2026',
+    readTime: '6 min read',
     image: 'https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif',
     accentColor: 'rgba(118, 33, 177, 0.25)',
   },
   {
-    slug: 'raw-data-to-decisions',
-    category: 'Data Analysis',
-    title: 'Turning Raw Data Into Decisions',
+    slug: 'from-330k-records-to-a-clear-story',
+    category: 'Data Analytics',
+    title: 'From 330K Records to a Clear Story',
     excerpt:
-      "Numbers alone don't change minds — stories do. I walk through the exact pipeline I use to go from messy CSV exports to dashboards that actually drive strategy.",
-    date: 'Apr 29, 2026',
-    readTime: '7 min read',
+      "I analyzed 330,000+ COVID-19 records in SSMS using CTEs, JOINs, and aggregate functions, then built Tableau dashboards to surface country-level trends. Here's what that process taught me about data storytelling.",
+    date: 'Apr 24, 2026',
+    readTime: '5 min read',
     image: 'https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif',
     accentColor: 'rgba(0, 182, 168, 0.2)',
   },
   {
-    slug: 'motion-design-brand-language',
-    category: 'Content Creation',
-    title: 'Motion Design Is the New Brand Language',
+    slug: 'automating-the-cleanup-at-envera',
+    category: 'Data Engineering',
+    title: 'Automating the Cleanup at Envera',
     excerpt:
-      "Static logos and flat palettes aren't enough anymore. Here's how I think about motion as a core piece of identity — not an afterthought — and the tools that make it real.",
-    date: 'Apr 8, 2026',
+      "Manual resident data-cleaning was eating hours every week. I built an automation tool with IT that replaced the entire manual process — here's how I approached it from a data engineer's perspective.",
+    date: 'Apr 3, 2026',
     readTime: '4 min read',
     image: 'https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif',
     accentColor: 'rgba(190, 76, 0, 0.22)',
@@ -180,7 +180,7 @@ const BlogSection: React.FC = () => {
             className="text-[#D7E2EA] font-light uppercase tracking-widest text-center"
             style={{ fontSize: 'clamp(0.75rem, 1.2vw, 1rem)', opacity: 0.45 }}
           >
-            Thoughts on AI, data, and building things
+            Writing on AI engineering, data systems, and content creation
           </p>
         </FadeIn>
       </div>

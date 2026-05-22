@@ -4,7 +4,7 @@ import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
 
 const ABOUT_TEXT =
-  "With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!";
+  "AI Engineer and Data Analyst specializing in multi-agent systems, RAG pipelines, and enterprise data workflows. I bring a rare edge — LLM engineering backed by 2+ years of hands-on database and ETL experience. Let's build something remarkable together.";
 
 const AboutSection: React.FC = () => {
   return (
