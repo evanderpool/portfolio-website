@@ -32,7 +32,7 @@ const SERVICES = [
 const ServicesSection: React.FC = () => {
   return (
     <section
-      id="price"
+      id="skills"
       className="bg-white rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px]
         px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32"
     >
@@ -43,7 +43,7 @@ const ServicesSection: React.FC = () => {
             mb-16 sm:mb-20 md:mb-28"
           style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
         >
-          Services
+          Skills
         </h2>
       </FadeIn>
 

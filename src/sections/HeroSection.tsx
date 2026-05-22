@@ -3,7 +3,7 @@ import FadeIn from '../components/FadeIn';
 import Magnet from '../components/Magnet';
 import ContactButton from '../components/ContactButton';
 
-const NAV_LINKS = ['About', 'Price', 'Projects', 'Blog', 'Contact'];
+const NAV_LINKS = ['About', 'Skills', 'Projects', 'Blog', 'Contact'];
 
 const HeroSection: React.FC = () => {
   return (
@@ -12,7 +12,7 @@ const HeroSection: React.FC = () => {
       style={{ overflowX: 'clip' }}
     >
       {/* Navbar */}
-      <FadeIn delay={0} y={-20} as="nav">
+      <FadeIn delay={0} y={-20} as="nav" className="relative z-30">
         <nav className="flex justify-between items-center px-6 md:px-10 pt-6 md:pt-8">
           {NAV_LINKS.map((link) => (
             <a
